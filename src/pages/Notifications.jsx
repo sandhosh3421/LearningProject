@@ -16,7 +16,7 @@ const Notifications = () => {
   return (
     <>
     <div className="p-3 border-bottom sticky-top">
-        <h4>Notifications</h4>
+        <h4 className='brand-title'>Notifications</h4>
     </div>
 
     {loading && <p>Loading notifications...</p> }
@@ -30,7 +30,7 @@ const Notifications = () => {
               <NotificationCard
               date={notification.notification_date} title={notification.title}
               name={notification.preacher_name} text={notification.scripture_text}
-              url={notification.youtube_url}
+              url='https://www.youtube.com/'
                />
             </div>
           ))}

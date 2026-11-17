@@ -6,7 +6,7 @@ function About() {
       <div className="text-center mb-4">
         <i className="bi bi-music-note-beamed text-primary"
           style={{ fontSize: "45px" }}></i>
-        <h3 className="mt-2">About SongBook</h3>
+        <h3 className="mt-2 brand-title">About SongBook</h3>
       </div>
 
       <p>

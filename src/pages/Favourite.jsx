@@ -5,9 +5,12 @@ import SongCard from "../components/SongCard";
 
 const Favourite = () => {
   const dispatch = useDispatch();
-  const { favourites, loading, error } = useSelector(
-    (state) => state.favouriteInfo
-  );
+
+  const {
+    favourites = [],
+    loading,
+    error,
+  } = useSelector((state) => state.favouriteInfo);
 
   useEffect(() => {
     dispatch(fetchFavourites());
@@ -15,8 +18,10 @@ const Favourite = () => {
 
   return (
     <>
-      <h4 className="mb-4">Favourites</h4>
+      <h4 className="mb-4 brand-title">Favourites</h4>
+
       {loading && <p>Loading favourites...</p>}
+
       {error && <p className="text-danger">{error}</p>}
 
       {!loading && !error && (
@@ -24,19 +29,17 @@ const Favourite = () => {
           <div className="row g-3">
             {favourites.map((song, index) => (
               <div className="col-12 col-md-6 col-lg-4" key={song.id}>
-                <SongCard 
-                  key={song.id}
-                  id={song.id}
+                <SongCard
+                  song={{ ...song, is_favorite: true }}
                   index={index + 1}
-                  title={song.title}
-                  subtitle={song.title_thanglish}
-                  isFavourite
                 />
               </div>
             ))}
           </div>
         ) : (
-          <p className="text-secondary">You have no favourite songs yet.</p>
+          <p className="text-secondary">
+            You have no favourite songs yet.
+          </p>
         )
       )}
     </>

@@ -1,40 +1,74 @@
-import React from "react";
+
+import React, { useState } from "react";
 import { NavLink } from "react-router-dom";
 
 const Header = () => {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   const linkClass = ({ isActive }) =>
     `nav-link px-3 ${isActive ? "active fw-semibold" : ""}`;
+
+  const closeMenu = () => setMenuOpen(false);
 
   return (
     <header className="site-header">
       <nav className="navbar navbar-expand-md navbar-light bg-white">
         <div className="container">
-          <NavLink className="navbar-brand fw-bold" to="/">
+
+          {/* Logo */}
+          <NavLink
+            className="brand-title navbar-brand fw-bold"
+            to="/"
+            onClick={closeMenu}
+          >
             Song Book
           </NavLink>
 
-          <button
-            className="navbar-toggler"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#mainNavbar"
-            aria-controls="mainNavbar"
-            aria-expanded="false"
-            aria-label="Toggle navigation"
-          >
-            <span className="sm navbar-toggler-icon" />
-          </button>
+          {/* Right side: Navigation, Profile and Toggle */}
+          <div className="header-right">
 
-          <div className="collapse navbar-collapse" id="mainNavbar">
-            <div className="navbar-nav ms-auto align-items-lg-center">
-              <NavLink to="/" end className={linkClass}>Home</NavLink>
-              <NavLink to="/songs" className={linkClass}>Songs</NavLink>
-              <NavLink to="/favourite" className={linkClass}>Favourites</NavLink>
-              <NavLink to="/notifications" className={linkClass}>Notifications</NavLink>
-              <NavLink to="/prayer" className={linkClass}>Prayer</NavLink>
-              <NavLink to="/feedback" className={linkClass}>FeedBack</NavLink>
-              <NavLink to="/about" className={linkClass}>About</NavLink>
+            {/* Collapsible Navigation */}
+            <div
+              className={`collapse navbar-collapse ${menuOpen ? "show" : ""}`}
+              id="mainNavbar"
+            >
+              <div className="navbar-nav ms-auto align-items-md-center">
+                <NavLink to="/" end className={linkClass} onClick={closeMenu}>
+                  Home
+                </NavLink>
+
+                <NavLink to="/songs" className={linkClass} onClick={closeMenu}>
+                  Songs
+                </NavLink>
+
+                <NavLink to="/favourite" className={linkClass} onClick={closeMenu}>
+                  Favourites
+                </NavLink>
+
+                <NavLink to="/prayer" className={linkClass} onClick={closeMenu}>
+                  Prayer Request
+                </NavLink>
+              </div>
             </div>
+
+            {/* Profile and Toggle */}
+            <div className="header-actions">
+              <NavLink to="/" className="profile-link" aria-label="Profile">
+                <i className="bi bi-person"></i>
+              </NavLink>
+
+              <button
+                className="navbar-toggler"
+                type="button"
+                onClick={() => setMenuOpen((prev) => !prev)}
+                aria-controls="mainNavbar"
+                aria-expanded={menuOpen}
+                aria-label="Toggle navigation"
+              >
+                <span className="navbar-toggler-icon"></span>
+              </button>
+            </div>
+
           </div>
         </div>
       </nav>

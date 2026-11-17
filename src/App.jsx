@@ -11,18 +11,24 @@ import Prayer from "./pages/Prayer";
 import SongDetails from "./pages/SongDetails";
 
 const App = () => (
-  <Routes>
-    <Route element={<MainLayout />}>
-      <Route path="/" element={<Home />} />
-      <Route path="/songs" element={<Songs />} />
-      <Route path="/songs/:id" element={<SongDetails/>}/>
-      <Route path="/favourite" element={<Favourite />} />
-      <Route path="/notifications" element={<Notifications />} />
-      <Route path="/prayer" element={<Prayer />}/>
-      <Route path="/feedback" element={<FeedBack />}/>
-      <Route path="/about" element={<About />} />
-    </Route>
-  </Routes>
+  <>
+  <div >
+    <main>
+        <Routes>
+          <Route element={<MainLayout />}>
+            <Route path="/" element={<Home />} />
+            <Route path="/songs" element={<Songs />} />
+            <Route path="/songs/:id" element={<SongDetails/>}/>
+            <Route path="/favourite" element={<Favourite />} />
+            <Route path="/notifications" element={<Notifications />} />
+            <Route path="/prayer" element={<Prayer />}/>
+            <Route path="/feedback" element={<FeedBack />}/>
+            <Route path="/about" element={<About />} />
+          </Route>
+        </Routes>
+      </main>
+    </div>
+  </>
 );
 
 export default App;

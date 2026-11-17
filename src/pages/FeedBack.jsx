@@ -1,106 +1,114 @@
 
-import React, { useState } from "react";
-import api from "../services/api";
+import React, { useEffect, useState } from "react";
+import {
+  getFeedbackQuestions,
+  submitFeedback,
+} from "../services/feedbackService";
 
 function FeedBack() {
   const [name, setName] = useState("");
-  const [answer, setAnswer] = useState("");
-  const [loading, setLoading] = useState(false);
+  const [questions, setQuestions] = useState([]);
+  const [answers, setAnswers] = useState({});
+  const [loading, setLoading] = useState(true);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
 
-  const questionId = 1;
+  useEffect(() => {
+    getFeedbackQuestions()
+      .then((data) => {
+        setQuestions(data);
+        const existing = {};
+        data.forEach((q) => {
+          existing[q.id] = q.answer_text || "";
+        });
+        setAnswers(existing);
+      })
+      .catch((err) =>
+        setError(err.response?.data?.error || "Could not load questions")
+      )
+      .finally(() => setLoading(false));
+  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setError("");
 
-    if (!name.trim() || !answer.trim()) {
-      alert("Please fill in all fields");
+    const submittedAnswers = questions
+      .filter((q) => (answers[q.id] || "").trim())
+      .map((q) => ({
+        question_id: q.id,
+        answer_text: answers[q.id].trim(),
+      }));
+
+    if (!submittedAnswers.length) {
+      setError("Please answer at least one question.");
       return;
     }
 
-    setLoading(true);
-
+    setSubmitting(true);
     try {
-      await api.post("/feedback_answers", {
-        name: name.trim(),
-        answers: [
-          {
-            question_id: questionId,
-            answer_text: answer.trim(),
-          },
-        ],
-      });
-
+      await submitFeedback(name.trim(), submittedAnswers);
       alert("Feedback submitted successfully!");
-      setName("");
-      setAnswer("");
-    } catch (error) {
-      console.error("Feedback error:", error.response?.data || error);
-      alert(
-        error.response?.data?.error ||
-        "Feedback submission failed"
-      );
+    } catch (err) {
+      setError(err.response?.data?.error || "Feedback submission failed");
     } finally {
-      setLoading(false);
+      setSubmitting(false);
     }
   };
 
   return (
     <div className="container py-4">
-      <div className="p-3 border-bottom mb-4">
-        <h4>Feedback</h4>
-      </div>
+      <h4 className="brand-title mb-4">Feedback</h4>
 
-      <form
-        onSubmit={handleSubmit}
-        className="mx-auto"
-        style={{ maxWidth: "700px" }}
-      >
-        <div className="mb-4">
-          <div className="d-flex align-items-center gap-3 mb-2">
-            <i className="bi bi-person-circle" style={{ fontSize: "40px" }}></i>
-            <div>
-              <label htmlFor="name" className="form-label fw-semibold mb-0">
-                Your Name *
-              </label>
-              <p className="text-danger small mb-0">Name (Required)</p>
-            </div>
+      {loading && <p>Loading questions...</p>}
+      {error && <p className="text-danger">{error}</p>}
+
+      {!loading && (
+        <form onSubmit={handleSubmit} style={{ maxWidth: 700 }}>
+          <div className="mb-3">
+            <label className="form-label">Your Name (optional)</label>
+            <input
+              className="form-control"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Enter your name"
+            />
           </div>
 
-          <input
-            type="text"
-            id="name"
-            className="form-control"
-            placeholder="Enter your name"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            required
-          />
-        </div>
+          {questions.map((q) => (
+            <div className="mb-4" key={q.id}>
+              <label className="form-label fw-semibold">
+                {q.question_text}
+              </label>
+              {q.description && (
+                <p className="text-secondary small">{q.description}</p>
+              )}
+              <textarea
+                className="form-control"
+                rows="4"
+                value={answers[q.id] || ""}
+                onChange={(e) =>
+                  setAnswers((old) => ({
+                    ...old,
+                    [q.id]: e.target.value,
+                  }))
+                }
+                placeholder="Write your answer..."
+              />
+            </div>
+          ))}
 
-        <div className="mb-4">
-          <label htmlFor="answer" className="form-label fw-semibold">
-            How was your experience with SongBook?
-          </label>
+          {!questions.length && <p>No feedback questions available.</p>}
 
-          <textarea
-            id="answer"
-            className="form-control"
-            rows="4"
-            placeholder="Write your feedback here"
-            value={answer}
-            onChange={(e) => setAnswer(e.target.value)}
-            required
-          />
-        </div>
-
-        <button
-          type="submit"
-          className="btn btn-primary"
-          disabled={loading}
-        >
-          {loading ? "Submitting..." : "Submit"}
-        </button>
-      </form>
+          <button
+            className="btn btn-primary"
+            type="submit"
+            disabled={submitting || !questions.length}
+          >
+            {submitting ? "Submitting..." : "Submit Feedback"}
+          </button>
+        </form>
+      )}
     </div>
   );
 }

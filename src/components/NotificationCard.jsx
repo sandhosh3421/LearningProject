@@ -11,7 +11,7 @@ function NotificationCard({date, title, name, text, url}) {
           <p style={{fontSize:'14px'}}>{text}</p>
           {url && (<a href={url} target="_blank" 
            className="text-decoration-none bg-danger text-white py-1 px-2 rounded-pill ms-auto shadow-sm"
-           style={{fontSize:'14px'}}><i class="bi bi-person me-2"></i>Watch YouTube</a>)}
+           style={{fontSize:'14px'}}><i className="bi bi-person me-2"></i>Watch YouTube</a>)}
         </div>
     </div>
   )

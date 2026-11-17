@@ -21,8 +21,26 @@ body {
   font-family: "Inter", "Segoe UI", sans-serif;
 }
 
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+}
+
+.app-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-content {
+  flex: 1;
+  width: 100%;
+}
+
 /* ==============================
-   Modern Header Theme
+   Header
 ================================= */
 
 .site-header {
@@ -34,16 +52,46 @@ body {
   box-shadow: 0 2px 10px rgba(30, 40, 80, 0.05);
 }
 
+/* Navbar layout */
+.site-header .navbar > .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
 /* Brand / Logo */
 .site-header .navbar-brand {
   color: #252A3A;
   font-size: 1.35rem;
   font-weight: 700;
   letter-spacing: -0.5px;
+  white-space: nowrap;
 }
 
 .site-header .navbar-brand i {
   color: #5265C8;
+}
+
+.brand-title {
+  background-image: linear-gradient(
+    100deg,
+    #8f9de2 0%,
+    #7081d7 25%,
+    #5265c8 50%,
+    #3144a3 75%,
+    #192561 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Right-side header wrapper */
+.header-right {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
 }
 
 /* Navigation links */
@@ -55,46 +103,147 @@ body {
   margin: 0 2px;
   border-radius: 8px;
   transition: all 0.2s ease;
+  white-space: nowrap;
 }
 
-/* Hover effect */
 .site-header .nav-link:hover {
   color: #5265C8;
   background-color: #F1F2FF;
 }
 
-/* Active page */
 .site-header .nav-link.active {
   color: #5265C8;
   background-color: #EEF0FF;
   font-weight: 600;
 }
 
+/* Profile and Toggle wrapper */
+.header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-left: 12px;
+}
+
+/* Profile icon */
+.profile-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: #252A3A;
+  font-size: 1.4rem;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.profile-link:hover,
+.profile-link.active {
+  color: #5265C8;
+  background-color: #EEF0FF;
+}
+
 /* Mobile menu button */
 .site-header .navbar-toggler {
-  border: 1px solid #E5E8F0;
-  border-radius: 8px;
-  box-shadow: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  padding: 6px;
+  box-shadow: none !important;
 }
 
 .site-header .navbar-toggler:focus {
-  box-shadow: 0 0 0 3px rgba(82, 101, 200, 0.12);
+  box-shadow: 0 0 0 3px rgba(82, 101, 200, 0.12) !important;
 }
 
-/* Mobile navigation */
-@media (max-width: 991px) {
-  .site-header .navbar-nav {
-    padding: 12px 0;
+.navbar-toggler-icon {
+  width: 1rem;
+  height: 1rem;
+  background-size: 100%;
+}
+
+/* ==============================
+   Desktop Layout
+================================= */
+
+@media (min-width: 768px) {
+
+  .header-right {
+    flex: 1;
+    justify-content: flex-end;
+  }
+
+  .header-right .navbar-collapse {
+    flex-grow: 1;
+  }
+
+  .header-right .navbar-nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  /* Hide hamburger on desktop */
+  .header-actions .navbar-toggler {
+    display: none;
+  }
+
+  .header-actions {
+    margin-left: 12px;
+  }
+}
+
+/* ==============================
+   Mobile Layout
+================================= */
+
+@media (max-width: 767px) {
+
+  .header-right {
+    gap: 8px;
+  }
+
+  /* Profile and toggle stay on the right */
+  .header-actions {
+    margin-left: 0;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  /* Collapsed navigation menu */
+  .header-right .navbar-collapse {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    width: 100%;
+    background: #FFFFFF;
+    padding: 10px 16px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+  }
+
+  .header-right .navbar-nav {
+    align-items: stretch !important;
+    padding: 8px 0;
     gap: 4px;
   }
 
-  .site-header .nav-link {
+  .header-right .nav-link {
+    display: block;
+    padding: 10px 12px !important;
     margin: 2px 0;
   }
 }
 
 
-/* Modal input fields */
+/* ==============================
+   Modal Input Fields
+================================= */
+
 .modal .form-control,
 .modal .form-select {
   background-color: #F7F8FC;
@@ -113,39 +262,68 @@ body {
 .modal .form-control::placeholder {
   color: #A0A5B3;
 }
+
 /* ==============================
    Carousel
 ================================= */
 
 .carousel-wrapper {
-  padding-bottom: 50px !important;
+  position: relative;
+  padding-bottom: 25px !important;
 }
 
 .carousel-image {
   display: block;
-  width: 70%;
-  height: 250px;
-  object-fit: contain;
+  width: 80%;
+  height: 450px;
+  object-fit: fill;
   border-radius: 15px;
   margin: 0 auto;
 }
 
-.carousel-indicators {
-  bottom: -45px;
+.carousel-wrapper .carousel-indicators {
+  position: absolute;
+  bottom: 0;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
 }
 
-.carousel-indicators [data-bs-target] {
+.carousel-wrapper .carousel-indicators [data-bs-target] {
   width: 9px;
   height: 9px;
   border-radius: 50%;
   background-color: #b8bdcc;
   border: none;
+  padding: 0;
+  margin: 0 3px;
   opacity: 0.7;
 }
 
-.carousel-indicators .active {
+.carousel-wrapper .carousel-indicators .active {
   background-color: var(--primary);
   opacity: 1;
+}
+
+.carousel-wrapper .carousel-control-prev,
+.carousel-wrapper .carousel-control-next {
+  display: none !important;
+}
+
+@media (max-width: 768px) {
+  .carousel-image {
+    width: 85%;
+    height: 325px;
+  }
+}
+
+@media (max-width: 426px) {
+  .carousel-image {
+    width: 90%;
+    height: 190px;
+  }
 }
 
 /* ==============================
@@ -207,25 +385,161 @@ body {
   border-color: var(--primary);
   box-shadow: 0 0 0 3px rgba(82, 101, 200, 0.12);
 }
-/* Modal input fields */
-.modal .form-control,
-.modal .form-select {
-  background-color: #F7F8FC;
-  color: #252A3A;
-  border: 1px solid #E5E8F0;
-  border-radius: 9px;
+
+/* ==============================
+   Footer
+================================= */
+
+.site-footer {
+  width: 100%;
+  background-color: var(--card-bg);
+  border-top: 1px solid var(--border-color);
 }
 
-.modal .form-control:focus,
-.modal .form-select:focus {
-  background-color: #FFFFFF;
-  border-color: #5265C8;
-  box-shadow: 0 0 0 3px rgba(82, 101, 200, 0.12);
+.footer-layout {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  justify-items: center;
+  text-align: center;
+  gap: 12px;
+  min-height: 55px;
 }
 
-.modal .form-control::placeholder {
-  color: #A0A5B3;
+/* Footer sections */
+.footer-navigation,
+.footer-copyright-section,
+.footer-social-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  width: 100%;
 }
+
+/* Navigation links stay on one line */
+.footer-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 18px;
+  white-space: nowrap;
+}
+
+.footer-nav a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.footer-nav a:hover,
+.footer-nav a.active {
+  color: var(--primary);
+}
+
+/* Copyright stays on one line */
+.footer-copyright {
+  margin: 0;
+  padding: 0;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  white-space: nowrap;
+  text-align: center;
+}
+
+/* Social icons */
+.footer-socials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 18px;
+}
+
+.footer-socials a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  font-size: 1.2rem;
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-socials a:hover {
+  color: var(--primary);
+  transform: translateY(-2px);
+}
+
+/* Medium screens:
+   Navigation left.
+   Social icons right, copyright below them. */
+@media (min-width: 768px) and (max-width: 991px) {
+  .footer-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "navigation social"
+      "navigation copyright";
+    row-gap: 10px;
+  }
+
+  .footer-navigation {
+    grid-area: navigation;
+  }
+
+  .footer-social-section {
+    grid-area: social;
+  }
+
+  .footer-copyright-section {
+    grid-area: copyright;
+  }
+}
+
+/* Small screens: sections stacked vertically */
+@media (max-width: 767px) {
+  .site-footer {
+    padding: 18px 0;
+  }
+
+  .footer-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "navigation"
+      "social"
+      "copyright";
+    gap: 14px;
+  }
+
+  .footer-navigation {
+    grid-area: navigation;
+  }
+
+  .footer-social-section {
+    grid-area: social;
+  }
+
+  .footer-copyright-section {
+    grid-area: copyright;
+  }
+
+  .footer-nav {
+    gap: 16px;
+  }
+
+  .footer-nav a {
+    font-size: 0.85rem;
+  }
+
+  .footer-copyright {
+    font-size: 0.78rem;
+  }
+}
+
 /* ==============================
    General Elements
 ================================= */
@@ -246,17 +560,6 @@ hr {
   border-color: var(--border-color);
 }
 
-/* ==============================
-   Responsive Carousel
-================================= */
-
-@media (max-width: 768px) {
-  .carousel-image {
-    width: 95%;
-    height: 190px;
-  }
-}
-
 .song-details-page {
   max-width: 850px;
   margin: 0 auto;
@@ -272,4 +575,45 @@ hr {
   line-height: 2;
   white-space: pre-line;
   margin-bottom: 28px;
+}
+
+.add-prayer-btn {
+  position: fixed;
+  right: 25px;
+  bottom: 65px;
+  z-index: 1050;
+
+  background-color: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 30px;
+  padding: 13px 22px;
+
+  font-size: 0.95rem;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.add-prayer-btn:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-3px);
+}
+
+@media (max-width: 1010px) {
+  .add-prayer-btn {
+    right: 15px;
+    bottom: 70px;
+    padding: 12px 18px;
+    font-size: 0.90rem;
+  }
+}
+@media (max-width: 768px) {
+  .add-prayer-btn {
+    left: auto;
+    bottom: 140px;
+    padding: 12px 18px;
+    font-size: 0.85rem;
+  }
 }

@@ -1,71 +1,104 @@
-import React, { useEffect, useMemo, useState } from "react";
+
+import { useEffect, useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchSongs } from "../features/songs/songsSlice";
+
 import SongCard from "../components/SongCard";
-import api from "../services/api";
-import { addFavourite, removeFavourite } from "../features/favourites/favouritesSlice";
+import { fetchSongs } from "../features/songs/songsSlice";
 
 const Songs = () => {
-  const [filterString, setFilterString] = useState("");
-  const [actionError, setActionError] = useState("");
   const dispatch = useDispatch();
 
-  const { songs, loading, error } = useSelector((state) => state.songsInfo);
+  const { songs, loading, error } = useSelector(
+    (state) => state.songsInfo
+  );
+
+  const [searchTerm, setSearchTerm] = useState("");
 
   useEffect(() => {
-    dispatch(fetchSongs());
-  }, [dispatch]);
+    // Fetch songs only when the page needs them.
+    if (!songs || songs.length === 0) {
+      dispatch(fetchSongs());
+    }
+  }, [dispatch, songs]);
 
   const filteredSongs = useMemo(() => {
-    const query = filterString.trim().toLowerCase();
-    return songs.filter((song) =>
-      (song.title ?? "").toLowerCase().includes(query) ||
-      (song.title_thanglish ?? "").toLowerCase().includes(query)
-    );
-  }, [songs, filterString]);
+    if (!songs) return [];
 
-  const handleFavourite = async (song) => {
-    setActionError("");
-    try {
-      await api.patch(`/songs/${song.id}`, {
-        is_favorite: !song.is_favorite,
-      });
-      dispatch(fetchSongs());
-    } catch (err) {
-      setActionError(
-        err.response?.data?.message || err.message || "Could not update favourite."
+    const search = searchTerm.trim().toLowerCase();
+
+    if (!search) return songs;
+
+    return songs.filter((song) => {
+      const title = song.title?.toLowerCase() || "";
+      const subtitle = song.subtitle?.toLowerCase() || "";
+
+      return (
+        title.includes(search) ||
+        subtitle.includes(search)
       );
-    }
-  };
+    });
+  }, [songs, searchTerm]);
 
   return (
-    <>
-      <div className="d-flex flex-column flex-md-row gap-3 justify-content-between align-items-md-center mb-4">
-        <h4 className="mb-0">All songs catalog</h4>
-        <input value={filterString} onChange={(event) => setFilterString(event.target.value)} className="form-control"
-          style={{ maxWidth: "500px" }} id="songSearch" type="search" placeholder="Search songs..." aria-label="Search songs"/>
+    <div className="container py-3">
+      <div className="d-flex justify-content-between align-items-center mb-3">
+        <h3 className="mb-0">Songs</h3>
+        <span className="text-muted">
+          {filteredSongs.length} songs
+        </span>
       </div>
 
-      {loading && <p>Loading songs...</p>}
-      {error && <p className="text-danger">{error}</p>}
-      {actionError && <p className="text-danger">{actionError}</p>}
+      {/* Search */}
+      <div className="mb-3">
+        <input
+          type="search"
+          className="form-control"
+          placeholder="Search songs..."
+          value={searchTerm}
+          onChange={(event) => setSearchTerm(event.target.value)}
+        />
+      </div>
 
-      {!loading && !error && (
-        filteredSongs.length > 0 ? (
-          <div className="row g-3">
-            {filteredSongs.map((song, index) => (
-              <div className="col-12 col-md-6 col-lg-4" key={song.id}>
-                <SongCard key={song.id} id={song.id} index={index + 1} title={song.title} subtitle={song.title_thanglish}
-                  isFavourite={song.is_favorite} onFavour={() => dispatch(
-                            song.is_favourite? removeFavourite(song.id): addFavourite(song.id))}/>
-              </div>
-            ))}
-          </div>
-        ) : (
-          <p className="text-secondary">No songs found.</p>
-        )
+      {/* Loading */}
+      {loading && songs.length === 0 && (
+        <div className="text-center py-4">
+          <div
+            className="spinner-border"
+            role="status"
+            aria-label="Loading songs"
+          />
+          <p className="mt-2">Loading songs...</p>
+        </div>
       )}
-    </>
+
+      {/* Error */}
+      {error && (
+        <div className="alert alert-danger" role="alert">
+          {typeof error === "string"
+            ? error
+            : "Unable to load songs. Please try again."}
+        </div>
+      )}
+
+      {/* Song list */}
+      {!loading && filteredSongs.length === 0 && (
+        <div className="text-center py-4">
+          <p className="text-muted">
+            {searchTerm
+              ? "No songs found."
+              : "No songs available."}
+          </p>
+        </div>
+      )}
+
+      <div className="song-list row g-3">
+        {filteredSongs.map((song, index) => (
+          <div className="col-12 col-md-6 col-lg-4" key={song.id}>
+            <SongCard key={song.id} song={song} index={index + 1} />
+          </div>
+        ))}
+      </div>
+    </div>
   );
 };
 
