@@ -10,7 +10,7 @@ function NotificationCard({date, title, name, text, url}) {
           <p className="text-secondary mb-2" style={{fontSize:'13px'}}>{name}</p>
           <p style={{fontSize:'14px'}}>{text}</p>
           {url && (<a href={url} target="_blank" 
-           className="text-decoration-none bg-danger text-white py-1 px-2 rounded-pill ms-auto shadow-sm"
+           className="text-decoration-none bg-danger text-white py-1 px-2 rounded-pill ms-auto mt-auto shadow-sm"
            style={{fontSize:'14px'}}><i className="bi bi-person me-2"></i>Watch YouTube</a>)}
         </div>
     </div>

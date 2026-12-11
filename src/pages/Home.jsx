@@ -1,43 +1,17 @@
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Carousel as BootstrapCarousel } from "bootstrap";
 import { fetchSongs } from "../features/songs/songsSlice";
 import SongCard from "../components/SongCard";
 import { NavLink } from "react-router-dom";
-import api from "../services/api";
 
-const getImageUrl = (imageString) => {
-    if (!imageString || typeof imageString !== "string") return "";
-
-    if (imageString.startsWith("http")) return imageString;
-
-    const match = imageString.match(/src=["']([^"']+)["']/i);
-    return match ? match[1] : "";
-};
+const carouselImages = ["/assets/christmas.webp", "/assets/easter.webp", "/assets/goodFriday.webp", "/assets/pentecost.webp"];
 
 function Home() {
-    const [announcements, setAnnouncements] = useState([]);
     const carouselRef = useRef(null);
 
     const dispatch = useDispatch();
-
-    // Fetch announcements
-    useEffect(() => {
-        const fetchAnnouncements = async () => {
-            try {
-                const response = await api.get("/announcements");
-                setAnnouncements(response.data.announcements || []);
-            } catch (error) {
-                console.error(
-                    "Failed to fetch announcements:",
-                    error.response?.data || error
-                );
-            }
-        };
-
-        fetchAnnouncements();
-    }, []);
 
     // Get songs from Redux
     const {
@@ -51,19 +25,7 @@ function Home() {
         dispatch(fetchSongs());
     }, [dispatch]);
 
-    const homeSongs = songs.slice(0, 5);
-
-    // Extract valid carousel images
-    const carouselImages = announcements.flatMap((announcement) =>
-        (announcement.banner_images || [])
-            .map((image) => getImageUrl(image))
-            .filter(Boolean)
-            .map((imageUrl, index) => ({
-                id: announcement.id,
-                imageUrl,
-                index
-            }))
-    );
+    const homeSongs = songs.slice(0, 20);
 
     // Initialize carousel after images are rendered
     useEffect(() => {
@@ -106,8 +68,8 @@ function Home() {
                         <div className="carousel-inner">
                             {carouselImages.map((image, index) => (
                                 <div className={`carousel-item ${ index === 0 ? "active" : "" }`}
-                                    key={`${image.id}-${image.index}-${index}`}>
-                                    <img src={image.imageUrl} alt="Announcement banner" className="carousel-image" />
+                                    key={image}>
+                                    <img src={image} alt="Announcement banner" className="carousel-image" />
                                 </div>
                             ))}
                         </div>
@@ -121,7 +83,7 @@ function Home() {
 
                         <div>
                             <h5 className="mb-0">Latest Added Songs</h5>
-                            <p style={{ fontSize: "14px" }}>5 Songs</p>
+                            <p style={{ fontSize: "14px" }}>{homeSongs.length} Songs</p>
                         </div>
 
                         <NavLink to="/songs" className="ms-auto bg-light p-2 rounded nav-link" >

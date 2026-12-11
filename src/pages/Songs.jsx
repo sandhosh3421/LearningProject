@@ -19,23 +19,22 @@ const Songs = () => {
     if (!songs || songs.length === 0) {
       dispatch(fetchSongs());
     }
+    console.log(songs);
   }, [dispatch, songs]);
 
   const filteredSongs = useMemo(() => {
-    if (!songs) return [];
-
     const search = searchTerm.trim().toLowerCase();
 
-    if (!search) return songs;
+    if (!search) return songs || [];
 
-    return songs.filter((song) => {
-      const title = song.title?.toLowerCase() || "";
-      const subtitle = song.subtitle?.toLowerCase() || "";
+    return (songs || []).filter((song) => {
+        const tamilTitle = song.title?.toLowerCase() || "";
+        const englishTitle = song.title_thanglish?.toLowerCase() || "";
 
-      return (
-        title.includes(search) ||
-        subtitle.includes(search)
-      );
+        return (
+            tamilTitle.includes(search) ||
+            englishTitle.includes(search)
+        );
     });
   }, [songs, searchTerm]);
 
@@ -94,7 +93,7 @@ const Songs = () => {
       <div className="song-list row g-3">
         {filteredSongs.map((song, index) => (
           <div className="col-12 col-md-6 col-lg-4" key={song.id}>
-            <SongCard key={song.id} song={song} index={index + 1} />
+            <SongCard song={song} index={index + 1} />
           </div>
         ))}
       </div>

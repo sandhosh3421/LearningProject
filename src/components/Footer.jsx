@@ -4,7 +4,7 @@ import { NavLink } from "react-router-dom";
 
 function Footer() {
     return (
-        <div className="container">
+        <div>
             <footer className="site-footer mt-3 mb-0">
                 <div className="footer-layout">
 
@@ -12,7 +12,6 @@ function Footer() {
                     <div className="footer-navigation">
                         <div className="footer-nav">
                             <NavLink to="/notifications">Notifications</NavLink>
-                            <NavLink to="/feedback">Feedback</NavLink>
                             <NavLink to="/about">About</NavLink>
                         </div>
                     </div>

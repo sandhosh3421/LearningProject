@@ -6,7 +6,6 @@ import Songs from "./pages/Songs";
 import Favourite from "./pages/Favourite";
 import Notifications from "./pages/Notifications";
 import About from "./pages/About";
-import FeedBack from "./pages/FeedBack";
 import Prayer from "./pages/Prayer";
 import SongDetails from "./pages/SongDetails";
 
@@ -22,7 +21,6 @@ const App = () => (
             <Route path="/favourite" element={<Favourite />} />
             <Route path="/notifications" element={<Notifications />} />
             <Route path="/prayer" element={<Prayer />}/>
-            <Route path="/feedback" element={<FeedBack />}/>
             <Route path="/about" element={<About />} />
           </Route>
         </Routes>
